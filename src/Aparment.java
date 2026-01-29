@@ -4,12 +4,15 @@ public class Aparment {
     private String city;
     private String area;
     private boolean kitchen;
+    private Addresa address;
+    private Owner owner;
 
-    public Aparment(int sqm, int rooms, String city, String area, boolean kitchen) {
+
+    public Aparment(int sqm, int rooms, boolean kitchen, Addresa address, Owner owner) {
         this.sqm = sqm;
         this.rooms = rooms;
-        this.city = city;
-        this.area = area;
+        this.owner = owner;
+        this.address = address;
         this.kitchen = kitchen;
     }
 
@@ -45,26 +48,20 @@ public class Aparment {
     }
 
     public void Display() {
-        if (sqm>0){
-            System.out.println("Velikost "+sqm);
-        }
-        if (rooms>0){
-            System.out.println("Rooms "+rooms);
-        }
-        if (city!=null || !city.isEmpty()){
-            System.out.println("Město "+city);
-        }
-        if (area!=null  || !area.isEmpty()){
-            System.out.println("Velikost "+area);
-        }
-        if (kitchen){
-            System.out.println("Má kuchyň");
-        }
-        else{
-            System.out.println("Nemá kuchyň");
+        System.out.println("=== Apartment ===");
+
+        if (sqm > 0) System.out.println("Size: " + sqm + " m2");
+        if (rooms > 0) System.out.println("Rooms: " + rooms);
+        System.out.println("Kitchen: " + (kitchen ? "yes" : "no"));
+
+        if (address != null) {
+            System.out.println(address.toString());
         }
 
+        if (owner != null) {
+            System.out.println(owner.toString());
+        }
 
-
+        System.out.println();
     }
 }
